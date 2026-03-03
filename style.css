@@ -1,0 +1,106 @@
+body {
+    font-family: 'Georgia', serif;
+    margin: 0;
+    background: #f8f6f3;
+    font-variant-numeric: tabular-nums;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #1e1e2f;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+nav {
+    background: #2f2f45;
+    text-align: center;
+    padding: 10px;
+}
+
+nav button {
+    margin: 5px;
+    padding: 8px 15px;
+    background: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+nav button:hover {
+    background: #ddd;
+}
+
+section {
+    display: none;
+    padding: 20px;
+}
+
+.active {
+    display: block;
+}
+
+.product {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.product img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.product button {
+    margin-top: 10px;
+    padding: 6px 12px;
+    background: #1e1e2f;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.product button:hover {
+    background: #444;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+}
+
+.shop-title {
+    font-size: 32px;
+    letter-spacing: 2px;
+}
+
+.tagline {
+    font-style: italic;
+    color: #ccc;
+}
+
+.center-box {
+    width: 400px;         
+    margin: 50px auto;   
+    text-align: center;    
+}
+
+.center-box select,
+.center-box button,
+.center-box input {
+    margin-top: 10px;
+}
+
+.number {
+  font-variant-numeric: tabular-nums;
+}
+
+#cartList {
+    list-style: none;
+    padding-left: 0;
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ร้านค้าออนไลน์</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>ร้านค้าออนไลน์</h1>
+    <h2>My Novel Store📖🖋</h2>
+</header>
+
+<nav>
+    <button onclick="showPage('home')">หน้าหลัก</button>
+    <button onclick="showPage('register')">สมัครสมาชิก</button>
+    <button onclick="showPage('cart')">ตะกร้า</button>
+</nav>
+
+<section id="home" class="active">
+    <h2>สินค้า</h2>
+    <div class="product-container">
+        <div class="product">
+            <img src="https://cdn-local.mebmarket.com/meb/server1/399955/Thumbnail/book_detail_large.gif?2" alt="E-book">
+            <h3>E-book เรื่องเด็กพี่เทพ</h3>
+            <p>นามปากกา : PEE J.</p>
+            <p>ราคา 489 บาท</p>
+            <button onclick="addToCart('E-book เรื่องเด็กพี่เทพ',489)">เพิ่มลงตะกร้า</button>
+        </div>
+        <div class="product">
+            <img src="https://cdn-local.mebmarket.com/meb/server1/239473/Thumbnail/book_detail_large.gif?41" alt="E-book">
+            <h3>E-book เรื่องต้นข้าวของคุณธีร์</h3>
+            <p>นามปากกา : ซาซากุระ</p>
+            <p>ราคา 289 บาท</p>
+            <button onclick="addToCart('E-book เรื่องต้นข้าวของคุณธีร์',289)">เพิ่มลงตะกร้า</button>
+        </div>
+        <div class="product">
+            <img src="https://cdn-local.mebmarket.com/meb/server1/420026/Thumbnail/book_detail_large.gif?5" alt="E-book">
+            <h3>E-book เรื่องอริของคุณออนไลน์แล้ว</h3>
+            <p>นามปากกา : SuperSpeedCat</p>
+            <p>ราคา 229 บาท</p>
+            <button onclick="addToCart('E-book เรื่องอริของคุณออนไลน์แล้ว',229)">เพิ่มลงตะกร้า</button>
+        </div>
+        <div class="product">
+            <img src="https://cdn-local.mebmarket.com/meb/server1/401453/Thumbnail/book_detail_large.gif?8" alt="E-book">
+            <h3>E-book เรื่องไอ้กันต์ ไม่เป็นซ้อจีนเทา</h3>
+            <p>ราคา 189 บาท</p>
+            <button onclick="addToCart('E-book เรื่องไอ้กันต์ ไม่เป็นซ้อจีนเทา',189)">เพิ่มลงตะกร้า</button>
+        </div>
+        <div class="product">
+            <img src="https://cdn-local.mebmarket.com/meb/server1/408748/Thumbnail/book_detail_large.gif?5" alt="E-book">
+            <h3>E-book เรื่องวาร์ปไปต่างโลกพร้อมร้านสะดวกซื้อ 24 ชั่วโมง</h3>
+            <p>นามปากกา : ฮวาเหลียน</p>
+            <p>ราคา 199 บาท</p>
+            <button onclick="addToCart('E-book เรื่องวาร์ปไปต่างโลกพร้อมร้านสะดวกซื้อ 24 ชั่วโมง',199)">เพิ่มลงตะกร้า</button>
+        </div>
+        <div class="product">
+            <img src="https://cdn-local.mebmarket.com/meb/server1/385156/Thumbnail/book_detail_large.gif?11" alt="E-book">
+            <h3>E-book เรื่องแผนหลบหนีจากสามีทรราช</h3>
+            <p>นามปากกา : Queencard</p>
+            <button onclick="addToCart('E-book เรื่องแผนหลบหนีจากสามีทรราช',259)">เพิ่มลงตะกร้า</button>
+        </div>
+        <div class="product">
+            <img src="https://cdn-local.mebmarket.com/meb/server1/397885/Thumbnail/book_detail_large.gif?2" alt="E-book">
+            <h3>E-book เรื่องตื๊อชะมัดไอ้หนุ่มเพลย์บอย</h3>
+            <p>นามปากกา : ไรท์ซอ</p>
+            <p>ราคา 199 บาท</p>
+            <button onclick="addToCart('E-book เรื่องตื๊อชะมัดไอ้หนุ่มเพลย์บอย',199)">เพิ่มลงตะกร้า</button>
+        </div>
+    </div>
+</section>
+
+<section id="register">
+    <h2>ระบบสมาชิก</h2>
+    <input type="text" id="username" placeholder="ชื่อผู้ใช้">
+    <input type="password" id="password" placeholder="รหัสผ่าน">
+    <button onclick="register()">สมัคร</button>
+    <button onclick="login()">เข้าสู่ระบบ</button>
+    <p id="userMessage"></p>
+</section>
+
+<section id="cart">
+    <h2>ตะกร้า</h2>
+    <ul id="cartList"></ul>
+    <p><span id="total">0</span> บาท</p>
+    <button onclick="clearCart()">ล้างตะกร้าทั้งหมด</button>
+    <button onclick="goToPayment()">ไปที่หน้าชำระเงิน</button>
+    <button onclick="showPage('home')">กลับหน้าหลัก</button>
+</section>
+
+<section id="payment">
+    <h2>ชำระเงิน</h2>
+    <select id="paymentMethod" onchange="checkPaymentMethod()">
+        <option value="">-- เลือกวิธีชำระเงิน --</option>
+        <option value="transfer">โอนเงิน</option>
+        <option value="cod">เก็บเงินปลายทาง</option>
+    </select>
+    <div id="transferSlip" style="display:none; margin-top:10px;">
+        <input type="file" id="slipInput" accept="image/*">
+    </div>
+    <button onclick="confirmPayment()">ชำระเงิน</button>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
